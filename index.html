@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap — Anthropic Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #18181f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0eff5;
+  --muted: #7a79a0;
+  --accent1: #c084fc;
+  --accent2: #34d399;
+  --accent3: #fb923c;
+  --phase1: #c084fc;
+  --phase2: #34d399;
+  --phase3: #fb923c;
+  --phase1-bg: rgba(192,132,252,0.08);
+  --phase2-bg: rgba(52,211,153,0.08);
+  --phase3-bg: rgba(251,146,60,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+
+/* Background decoration */
+body::before{content:'';position:fixed;top:-40%;left:-20%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(192,132,252,0.06) 0%,transparent 65%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;bottom:-30%;right:-10%;width:50%;height:60%;background:radial-gradient(ellipse,rgba(52,211,153,0.05) 0%,transparent 65%);pointer-events:none;z-index:0}
+
+/* LAYOUT */
+.page{max-width:860px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:1}
+
+/* HEADER */
+header{padding:3.5rem 0 2rem;text-align:center}
+.logo-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:5px 14px;border-radius:100px;margin-bottom:1.8rem}
+.logo-tag span{width:6px;height:6px;border-radius:50%;background:var(--accent1);display:inline-block}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:1rem}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-sub{color:var(--muted);max-width:500px;margin:0 auto 2rem;font-size:15px;font-weight:300}
+
+/* PROGRESS BAR GLOBAL */
+.progress-global{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.5rem;margin-bottom:3rem;display:flex;align-items:center;gap:1.2rem}
+.progress-global .label{font-size:13px;color:var(--muted);white-space:nowrap}
+.progress-track{flex:1;height:6px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:4px;transition:width 0.6s cubic-bezier(.4,0,.2,1);width:0%}
+.progress-count{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);white-space:nowrap}
+.progress-pct{font-size:12px;color:var(--muted)}
+
+/* PHASES + TRAIL */
+.trail{position:relative;padding-bottom:2rem}
+.trail-line{position:absolute;left:28px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--phase1),var(--phase2),var(--phase3));opacity:0.25;z-index:0}
+
+/* PHASE */
+.phase{margin-bottom:2.5rem;position:relative;z-index:1}
+.phase-header{display:flex;align-items:center;gap:14px;margin-bottom:1.2rem;cursor:pointer;user-select:none}
+.phase-dot{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;flex-shrink:0;position:relative;transition:transform 0.2s}
+.phase-dot::before{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid currentColor;opacity:0.3}
+.phase-header:hover .phase-dot{transform:scale(1.05)}
+.phase1 .phase-dot{background:var(--phase1-bg);color:var(--phase1);border:1px solid rgba(192,132,252,0.25)}
+.phase2 .phase-dot{background:var(--phase2-bg);color:var(--phase2);border:1px solid rgba(52,211,153,0.25)}
+.phase3 .phase-dot{background:var(--phase3-bg);color:var(--phase3);border:1px solid rgba(251,146,60,0.25)}
+.phase-title-block{}
+.phase-title-block h2{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:-0.01em}
+.phase-title-block p{font-size:12px;color:var(--muted);margin-top:2px}
+.phase-badge{margin-left:auto;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;letter-spacing:0.04em;white-space:nowrap}
+.phase1 .phase-badge{background:var(--phase1-bg);color:var(--phase1);border:1px solid rgba(192,132,252,0.2)}
+.phase2 .phase-badge{background:var(--phase2-bg);color:var(--phase2);border:1px solid rgba(52,211,153,0.2)}
+.phase3 .phase-badge{background:var(--phase3-bg);color:var(--phase3);border:1px solid rgba(251,146,60,0.2)}
+.phase-toggle{color:var(--muted);font-size:11px;transition:transform 0.25s;margin-left:8px}
+.phase-toggle.open{transform:rotate(180deg)}
+
+/* PHASE BODY */
+.phase-body{display:none;padding-left:70px}
+.phase-body.open{display:block}
+
+/* COURSES */
+.courses{display:flex;flex-direction:column;gap:10px;margin-bottom:1.2rem}
+.course{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden}
+.course::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,#555);opacity:0;transition:opacity 0.2s;border-radius:3px 0 0 3px}
+.course:hover{background:var(--surface2);border-color:var(--border2);transform:translateX(3px)}
+.course:hover::before{opacity:1}
+.course.done{background:var(--surface2)}
+.course.done::before{opacity:1}
+.course-check{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.25s;background:transparent}
+.course.done .course-check{border-color:var(--c,#555);background:var(--c,#555)}
+.course-check svg{width:12px;height:12px;stroke:white;stroke-width:2.5;fill:none;opacity:0;transition:opacity 0.2s}
+.course.done .course-check svg{opacity:1}
+.course-info{flex:1;min-width:0}
+.course-title{font-weight:500;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course.done .course-title{opacity:0.6;text-decoration:line-through;text-decoration-color:var(--muted)}
+.course-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.course-tag{font-size:11px;padding:2px 8px;border-radius:100px;border:1px solid var(--border);color:var(--muted);white-space:nowrap;flex-shrink:0}
+.course-arrow{color:var(--muted);font-size:14px;flex-shrink:0;transition:transform 0.2s}
+.course:hover .course-arrow{transform:translateX(3px)}
+
+/* UNLOCK BOX */
+.unlock-box{border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem;border:1px solid var(--border)}
+.phase1 .unlock-box{background:var(--phase1-bg);border-color:rgba(192,132,252,0.15)}
+.phase2 .unlock-box{background:var(--phase2-bg);border-color:rgba(52,211,153,0.15)}
+.phase3 .unlock-box{background:var(--phase3-bg);border-color:rgba(251,146,60,0.15)}
+.unlock-title{font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.5rem;opacity:0.7}
+.phase1 .unlock-title{color:var(--phase1)}
+.phase2 .unlock-title{color:var(--phase2)}
+.phase3 .unlock-title{color:var(--phase3)}
+.unlock-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.unlock-row{font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:6px}
+.unlock-row::before{content:'→';flex-shrink:0;opacity:0.5;margin-top:0px}
+.salary-row{display:flex;align-items:center;gap:8px;margin-top:0.75rem;padding-top:0.7rem;border-top:1px solid var(--border)}
+.salary-label{font-size:11px;color:var(--muted)}
+.salary-val{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.phase1 .salary-val{color:var(--phase1)}
+.phase2 .salary-val{color:var(--phase2)}
+.phase3 .salary-val{color:var(--phase3)}
+
+/* CONNECTOR ARROW between phases */
+.connector{display:flex;align-items:center;gap:10px;margin:0 0 2rem 26px;opacity:0.4}
+.connector-line{flex:1;height:1px;background:var(--border2)}
+.connector-txt{font-size:11px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap}
+
+/* SUMMARY TABLE */
+.summary{margin-top:3rem;margin-bottom:3rem}
+.summary h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem;letter-spacing:-0.01em}
+.summary-table{width:100%;border-collapse:collapse;font-size:13px}
+.summary-table th{text-align:left;padding:8px 12px;color:var(--muted);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--border)}
+.summary-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.summary-table tr:last-child td{border-bottom:none}
+.summary-table tr:hover td{background:var(--surface2)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:100px;font-family:'Syne',sans-serif}
+.pill-1{background:rgba(192,132,252,0.12);color:var(--phase1)}
+.pill-3{background:rgba(192,132,252,0.2);color:var(--phase1)}
+.pill-5{background:rgba(52,211,153,0.12);color:var(--phase2)}
+.pill-7{background:rgba(52,211,153,0.2);color:var(--phase2)}
+.pill-10{background:rgba(251,146,60,0.15);color:var(--phase3)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity 0.25s}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:520px;padding:2rem;position:relative;transform:translateY(20px);transition:transform 0.3s cubic-bezier(.4,0,.2,1);max-height:90vh;overflow-y:auto}
+.overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;background:var(--surface2);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:16px;transition:all 0.15s}
+.modal-close:hover{color:var(--text);border-color:var(--border2)}
+.modal-phase-tag{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.7rem}
+.modal h3{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;line-height:1.2;margin-bottom:0.4rem;letter-spacing:-0.01em}
+.modal-desc{font-size:14px;color:var(--muted);font-weight:300;margin-bottom:1.4rem;line-height:1.7}
+.modal-stats{display:flex;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.9rem;flex:1;min-width:100px}
+.stat-box .sv{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text)}
+.stat-box .sl{font-size:11px;color:var(--muted);margin-top:1px}
+.modal-section{margin-bottom:1.2rem}
+.modal-section h4{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.5rem}
+.modal-section ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.modal-section ul li{font-size:13px;color:var(--text);opacity:0.8;padding-left:14px;position:relative}
+.modal-section ul li::before{content:'→';position:absolute;left:0;opacity:0.4}
+.modal-salary{padding:0.9rem 1rem;border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:1.4rem}
+.modal-salary .sv{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700}
+.modal-salary .sl{font-size:12px;opacity:0.7}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:0.6rem 1.1rem;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all 0.2s;text-decoration:none;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--text);color:var(--bg)}
+.btn-primary:hover{opacity:0.9;transform:scale(0.98)}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.btn-outline:hover{background:var(--surface2)}
+.btn-done{background:transparent;border:1px solid var(--border2);color:var(--muted)}
+.btn-done.is-done{border-color:var(--phase2);color:var(--phase2)}
+.btn-done:hover{background:var(--surface2)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 0 3rem;text-align:center;color:var(--muted);font-size:12px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid var(--border2);border-radius:100px;padding:0.6rem 1.2rem;font-size:13px;color:var(--text);z-index:200;opacity:0;transition:all 0.3s;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  h1{font-size:1.9rem}
+  .phase-body{padding-left:0}
+  .unlock-rows{grid-template-columns:1fr}
+  .modal{padding:1.4rem}
+  .modal h3{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <div class="logo-tag"><span></span>Anthropic Academy</div>
+    <h1>Sua trilha para o<br><em>mercado de IA</em></h1>
+    <p class="header-sub">10 cursos gratuitos. 3 fases progressivas. Do zero ao especialista sênior.</p>
+  </header>
+
+  <div class="progress-global">
+    <span class="label">Progresso geral</span>
+    <div class="progress-track"><div class="progress-fill" id="globalFill"></div></div>
+    <div>
+      <span class="progress-count" id="progressCount">0/10</span>
+      <span class="progress-pct" id="progressPct"> · 0%</span>
+    </div>
+  </div>
+
+  <div class="trail">
+    <div class="trail-line"></div>
+
+    <!-- FASE 1 -->
+    <div class="phase phase1" id="phase1">
+      <div class="phase-header" onclick="togglePhase('body1','chev1')">
+        <div class="phase-dot">1</div>
+        <div class="phase-title-block">
+          <h2>Fundamentos & Fluência</h2>
+          <p>Para qualquer profissional · 3 cursos · ~2,5h</p>
+        </div>
+        <span class="phase-badge">Sem pré-requisitos</span>
+        <span class="phase-toggle" id="chev1">▼</span>
+      </div>
+      <div class="phase-body open" id="body1">
+        <div class="courses" id="courses-phase1">
+          <!-- cursos inseridos via JS -->
+        </div>
+        <div class="unlock-box">
+          <div class="unlock-title">Com 3 cursos desta fase você pode se posicionar como</div>
+          <div class="unlock-rows">
+            <div class="unlock-row">Consultor interno de IA</div>
+            <div class="unlock-row">Analista de processos com IA</div>
+            <div class="unlock-row">Facilitador de workshops</div>
+            <div class="unlock-row">Criador de conteúdo sobre IA</div>
+          </div>
+          <div class="salary-row">
+            <span class="salary-label">Faixa salarial</span>
+            <span class="salary-val">R$ 4.500 – R$ 9.000 / mês</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">
+      <div class="connector-line"></div>
+      <span class="connector-txt">Avança para o técnico</span>
+      <div class="connector-line"></div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase phase2" id="phase2">
+      <div class="phase-header" onclick="togglePhase('body2','chev2')">
+        <div class="phase-dot">2</div>
+        <div class="phase-title-block">
+          <h2>Desenvolvimento Técnico</h2>
+          <p>Para devs e curiosos em programação · 2 cursos · ~2h</p>
+        </div>
+        <span class="phase-badge">Fase 1 recomendada</span>
+        <span class="phase-toggle" id="chev2">▼</span>
+      </div>
+      <div class="phase-body open" id="body2">
+        <div class="courses" id="courses-phase2"></div>
+        <div class="unlock-box">
+          <div class="unlock-title">Com Fase 1 + Fase 2 você pode se posicionar como</div>
+          <div class="unlock-rows">
+            <div class="unlock-row">AI Engineer Júnior</div>
+            <div class="unlock-row">Dev de agentes de IA</div>
+            <div class="unlock-row">Especialista em automação</div>
+            <div class="unlock-row">Freelancer de soluções com IA</div>
+          </div>
+          <div class="salary-row">
+            <span class="salary-label">Faixa salarial</span>
+            <span class="salary-val">R$ 12.000 – R$ 18.000 / mês</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">
+      <div class="connector-line"></div>
+      <span class="connector-txt">Especialização sênior</span>
+      <div class="connector-line"></div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase phase3" id="phase3">
+      <div class="phase-header" onclick="togglePhase('body3','chev3')">
+        <div class="phase-dot">3</div>
+        <div class="phase-title-block">
+          <h2>Especialização Avançada</h2>
+          <p>Para se tornar sênior / especialista · 5 cursos · ~26h</p>
+        </div>
+        <span class="phase-badge">Fases 1 e 2 recomendadas</span>
+        <span class="phase-toggle" id="chev3">▼</span>
+      </div>
+      <div class="phase-body open" id="body3">
+        <div class="courses" id="courses-phase3"></div>
+        <div class="unlock-box">
+          <div class="unlock-title">Com todas as fases você pode se posicionar como</div>
+          <div class="unlock-rows">
+            <div class="unlock-row">AI Engineer Sênior</div>
+            <div class="unlock-row">Arquiteto de plataformas IA</div>
+            <div class="unlock-row">Consultor global (remoto)</div>
+            <div class="unlock-row">Head of AI / Fundador técnico</div>
+          </div>
+          <div class="salary-row">
+            <span class="salary-label">Faixa salarial</span>
+            <span class="salary-val">R$ 21.000 – R$ 35.000+ / mês</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end trail -->
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <h3>Possibilidades por quantidade de cursos</h3>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Cursos</th>
+          <th>Posicionamento</th>
+          <th>Salário mensal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pill pill-1">1 curso</span></td><td>Profissional com IA na área atual</td><td style="color:var(--phase1);font-family:'Syne',sans-serif;font-weight:600">+5 a 15%</td></tr>
+        <tr><td><span class="pill pill-3">3 cursos</span></td><td>Consultor de IA / Analista de processos</td><td style="color:var(--phase1);font-family:'Syne',sans-serif;font-weight:600">R$ 5 – 9k</td></tr>
+        <tr><td><span class="pill pill-5">5 cursos</span></td><td>AI Engineer Júnior / Dev de agentes</td><td style="color:var(--phase2);font-family:'Syne',sans-serif;font-weight:600">R$ 12 – 18k</td></tr>
+        <tr><td><span class="pill pill-7">7 cursos</span></td><td>AI Engineer Pleno / Arquiteto cloud</td><td style="color:var(--phase2);font-family:'Syne',sans-serif;font-weight:600">R$ 18 – 25k</td></tr>
+        <tr><td><span class="pill pill-10">10 cursos</span></td><td>Sênior / Especialista / Consultor global</td><td style="color:var(--phase3);font-family:'Syne',sans-serif;font-weight:600">R$ 25 – 35k+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>Roadmap baseado nos cursos da <a href="https://claude.com/resources/courses" target="_blank">Anthropic Academy</a> · Dados salariais: Robert Half Guia Salarial 2026</p>
+  </footer>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-phase-tag" id="mPhaseTag"></div>
+    <h3 id="mTitle"></h3>
+    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-stats" id="mStats"></div>
+    <div class="modal-salary" id="mSalary"></div>
+    <div class="modal-section" id="mCargos">
+      <h4>Cargos que você pode buscar</h4>
+      <ul id="mCargosList"></ul>
+    </div>
+    <div class="modal-section" id="mAprender">
+      <h4>O que você aprende</h4>
+      <ul id="mAprenderList"></ul>
+    </div>
+    <div class="modal-actions" id="mActions">
+      <a id="mLink" href="#" target="_blank" class="btn btn-primary">Acessar curso ↗</a>
+      <button class="btn btn-done" id="mDoneBtn" onclick="toggleDoneFromModal()">Marcar como concluído</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const COURSES = [
+  {
+    id:'c1', phase:1, phaseColor:'var(--phase1)', phaseLabel:'Fase 1 · Fundamentos',
+    title:'Claude 101',
+    desc:'Introdução prática ao Claude.ai. Aprende a usar o Claude para tarefas do dia a dia de trabalho: escrita, análise de documentos, organização de dados e automação básica.',
+    aulas:12, tempo:'~1h', nivel:'Sem pré-requisitos',
+    url:'https://anthropic.skilljar.com/claude-101',
+    cargos:['Profissional com IA no cargo atual','Analista de produtividade','Criador de conteúdo com IA'],
+    aprende:['Interface e recursos principais do Claude','Técnicas de prompting eficaz','Automação de tarefas cotidianas','Análise e resumo de documentos'],
+    salario:'R$ 4.500 – R$ 7.000 / mês',
+    salarioColor:'var(--phase1)'
+  },
+  {
+    id:'c2', phase:1, phaseColor:'var(--phase1)', phaseLabel:'Fase 1 · Fundamentos',
+    title:'AI Fluency: Framework & Foundations',
+    desc:'Raciocínio estratégico sobre IA. Ensina como pensar sobre IA, onde estão os limites dela, quais tarefas delegar e quando o julgamento humano não pode ser substituído.',
+    aulas:14, tempo:'~1,1h', nivel:'Sem pré-requisitos',
+    url:'https://anthropic.skilljar.com/ai-fluency-framework-foundations',
+    cargos:['Consultor de IA','Gestor de projetos com IA','Analista de negócios com IA'],
+    aprende:['Framework 4E: Effective, Efficient, Ethical, Safe','Onde estão os limites da IA','Como integrar IA em processos corporativos','Tomada de decisão estratégica com IA'],
+    salario:'R$ 5.000 – R$ 9.000 / mês',
+    salarioColor:'var(--phase1)'
+  },
+  {
+    id:'c3', phase:1, phaseColor:'var(--phase1)', phaseLabel:'Fase 1 · Fundamentos',
+    title:'AI Fluency for Educators / Students / Nonprofits',
+    desc:'Escolha a variante conforme seu perfil. Três versões do mesmo curso adaptadas para educadores (4 aulas), estudantes (5 aulas) ou organizações sem fins lucrativos (9 aulas).',
+    aulas:'4–9', tempo:'~24–54 min', nivel:'Sem pré-requisitos',
+    url:'https://anthropic.skilljar.com/ai-fluency-for-educators',
+    urlExtra:[
+      {label:'Educadores →', url:'https://anthropic.skilljar.com/ai-fluency-for-educators'},
+      {label:'Estudantes →', url:'https://anthropic.skilljar.com/ai-fluency-for-students'},
+      {label:'Nonprofits →', url:'https://anthropic.skilljar.com/ai-fluency-for-nonprofits'},
+      {label:'Teaching AI Fluency →', url:'https://anthropic.skilljar.com/teaching-ai-fluency'}
+    ],
+    cargos:['Coordenador pedagógico com IA','Facilitador de formações em IA','Gestor de projetos sociais com IA'],
+    aprende:['IA no contexto educacional ou social','Aplicações práticas para cada perfil','Uso responsável e ético da IA','Estratégias de implementação'],
+    salario:'R$ 4.000 – R$ 8.000 / mês',
+    salarioColor:'var(--phase1)'
+  },
+  {
+    id:'c4', phase:2, phaseColor:'var(--phase2)', phaseLabel:'Fase 2 · Técnico',
+    title:'Claude Code in Action',
+    desc:'Programação assistida por IA com Claude Code. Ensina a integrar o Claude Code no fluxo diário de desenvolvimento: leitura de codebase, edição de arquivos, automação de tarefas técnicas.',
+    aulas:15, tempo:'~1h', nivel:'Python ou JS básico',
+    url:'https://anthropic.skilljar.com/claude-code-in-action',
+    cargos:['Desenvolvedor com especialização em IA','Engenheiro de automação','Prompt Engineer'],
+    aprende:['Instalação e configuração do Claude Code','Integração no workflow diário de dev','Modo thinking vs planning','Automação de tarefas de engenharia'],
+    salario:'R$ 10.000 – R$ 16.000 / mês',
+    salarioColor:'var(--phase2)'
+  },
+  {
+    id:'c5', phase:2, phaseColor:'var(--phase2)', phaseLabel:'Fase 2 · Técnico',
+    title:'Introduction to Model Context Protocol',
+    desc:'Aprenda a conectar o Claude a ferramentas externas via MCP. Cobre os três primitivos principais: tools, resources e prompts, para integrar o Claude com qualquer serviço externo.',
+    aulas:16, tempo:'~1h', nivel:'Python ou JS básico',
+    url:'https://anthropic.skilljar.com/introduction-to-model-context-protocol',
+    cargos:['Especialista em integração de LLMs','Dev de ferramentas com IA','Arquiteto de automações'],
+    aprende:['O que é MCP e como funciona','Tools, resources e prompts (3 primitivos)','Criar servidores e clientes MCP','Conectar Claude a APIs e serviços externos'],
+    salario:'R$ 12.000 – R$ 18.000 / mês',
+    salarioColor:'var(--phase2)'
+  },
+  {
+    id:'c6', phase:3, phaseColor:'var(--phase3)', phaseLabel:'Fase 3 · Avançado',
+    title:'MCP: Advanced Topics',
+    desc:'Aprofundamento avançado no Model Context Protocol. Cobre casos de uso complexos, otimização de servidores MCP e deploy em produção.',
+    aulas:15, tempo:'~1,1h', nivel:'MCP básico (curso 5)',
+    url:'https://anthropic.skilljar.com/model-context-protocol-advanced-topics',
+    cargos:['Especialista sênior em MCP','Arquiteto de integrações IA','Tech Lead em projetos LLM'],
+    aprende:['Padrões avançados de MCP','Otimização de contexto e performance','Deploy e observabilidade em produção','Casos de uso enterprise'],
+    salario:'R$ 16.000 – R$ 22.000 / mês',
+    salarioColor:'var(--phase3)'
+  },
+  {
+    id:'c7', phase:3, phaseColor:'var(--phase3)', phaseLabel:'Fase 3 · Avançado',
+    title:'Introduction to Agent Skills',
+    desc:'Cria e configura Skills reutilizáveis no Claude Code — instruções que fazem o Claude se comportar como um agente especializado para tarefas específicas.',
+    aulas:6, tempo:'~30 min', nivel:'Claude Code in Action',
+    url:'https://anthropic.skilljar.com/introduction-to-agent-skills',
+    cargos:['Engenheiro de agentes de IA','Especialista em AI workflows','Desenvolvedor de produtos com LLM'],
+    aprende:['Como Skills diferem de hooks e subagentes','Estrutura de um SKILL.md','Design de diretórios e contexto','Deploy para times e enterprise'],
+    salario:'R$ 16.000 – R$ 22.000 / mês',
+    salarioColor:'var(--phase3)'
+  },
+  {
+    id:'c8', phase:3, phaseColor:'var(--phase3)', phaseLabel:'Fase 3 · Avançado',
+    title:'Building with the Claude API',
+    desc:'O curso mais completo da Academia. Cobre todo o espectro de uso da API do Claude: function calling, batch processing, streaming, RAG, embeddings e deploy de aplicações production-grade.',
+    aulas:84, tempo:'~8,1h', nivel:'Python ou JS intermediário',
+    url:'https://anthropic.skilljar.com/claude-with-the-anthropic-api',
+    cargos:['AI Engineer Pleno/Sênior','Desenvolvedor de produtos SaaS com IA','Arquiteto de soluções Claude'],
+    aprende:['API completa: messages, tools, vision','Function calling e tool use avançado','RAG e embeddings','Streaming, batch e cache de prompts'],
+    salario:'R$ 18.000 – R$ 27.000 / mês',
+    salarioColor:'var(--phase3)'
+  },
+  {
+    id:'c9', phase:3, phaseColor:'var(--phase3)', phaseLabel:'Fase 3 · Avançado',
+    title:'Claude with Amazon Bedrock',
+    desc:'Integração completa do Claude via AWS Bedrock. Cobre setup, configuração, deploy em produção e integração com outros serviços AWS. Ideal para infraestruturas baseadas em AWS.',
+    aulas:85, tempo:'~8h', nivel:'API + noções de AWS',
+    url:'https://anthropic.skilljar.com/claude-in-amazon-bedrock',
+    cargos:['Cloud AI Engineer (AWS)','Arquiteto de soluções Bedrock','Consultor de transformação digital'],
+    aprende:['Setup e autenticação no Bedrock','Invocar modelos Claude via AWS SDK','Integração com S3, Lambda, SageMaker','Deploy e monitoramento em produção'],
+    salario:'R$ 21.000 – R$ 35.000 / mês',
+    salarioColor:'var(--phase3)'
+  },
+  {
+    id:'c10', phase:3, phaseColor:'var(--phase3)', phaseLabel:'Fase 3 · Avançado',
+    title:'Claude with Google Cloud Vertex AI',
+    desc:'Integração completa do Claude via Google Cloud Vertex AI. Mesmo conteúdo do Bedrock, porém voltado para infraestruturas Google Cloud. Abre portas para times dentro do ecossistema GCP.',
+    aulas:85, tempo:'~8h', nivel:'API + noções de GCP',
+    url:'https://anthropic.skilljar.com/claude-with-google-vertex',
+    cargos:['Cloud AI Engineer (GCP)','Arquiteto de soluções Vertex AI','Consultor de IA para enterprise'],
+    aprende:['Setup e autenticação no Vertex AI','Invocar Claude via Google Cloud SDK','Integração com BigQuery, Cloud Run','Deploy e escalonamento em produção'],
+    salario:'R$ 21.000 – R$ 35.000 / mês',
+    salarioColor:'var(--phase3)'
+  }
+];
+
+const phaseColors = {1:'var(--phase1)',2:'var(--phase2)',3:'var(--phase3)'};
+let done = JSON.parse(localStorage.getItem('roadmap_done')||'[]');
+let currentModal = null;
+
+function buildCourses(){
+  [1,2,3].forEach(p=>{
+    const container = document.getElementById('courses-phase'+p);
+    COURSES.filter(c=>c.phase===p).forEach(c=>{
+      const div = document.createElement('div');
+      div.className = 'course' + (done.includes(c.id)?' done':'');
+      div.id = 'course-'+c.id;
+      div.style.setProperty('--c', c.phaseColor);
+      div.innerHTML = `
+        <div class="course-check" onclick="toggleDone(event,'${c.id}')">
+          <svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1"/></svg>
+        </div>
+        <div class="course-info">
+          <div class="course-title">${c.title}</div>
+          <div class="course-meta">${c.aulas} aulas · ${c.tempo} · ${c.nivel}</div>
+        </div>
+        <span class="course-arrow">›</span>
+      `;
+      div.addEventListener('click', (e)=>{
+        if(e.target.closest('.course-check')) return;
+        openModal(c);
+      });
+      container.appendChild(div);
+    });
+  });
+  updateProgress();
+}
+
+function toggleDone(e, id){
+  e.stopPropagation();
+  if(done.includes(id)) done = done.filter(x=>x!==id);
+  else done.push(id);
+  localStorage.setItem('roadmap_done', JSON.stringify(done));
+  const el = document.getElementById('course-'+id);
+  el.classList.toggle('done', done.includes(id));
+  updateProgress();
+  updateModalDone(id);
+  showToast(done.includes(id)?'✓ Curso marcado como concluído':'Curso desmarcado');
+}
+
+function toggleDoneFromModal(){
+  if(!currentModal) return;
+  toggleDone({stopPropagation:()=>{}}, currentModal.id);
+}
+
+function updateModalDone(id){
+  if(currentModal && currentModal.id===id){
+    const btn = document.getElementById('mDoneBtn');
+    btn.textContent = done.includes(id)?'✓ Concluído':'Marcar como concluído';
+    btn.classList.toggle('is-done', done.includes(id));
+  }
+}
+
+function updateProgress(){
+  const total = COURSES.length;
+  const n = done.length;
+  const pct = Math.round(n/total*100);
+  document.getElementById('globalFill').style.width = pct+'%';
+  document.getElementById('progressCount').textContent = n+'/'+total;
+  document.getElementById('progressPct').textContent = ' · '+pct+'%';
+}
+
+function openModal(c){
+  currentModal = c;
+  document.getElementById('mPhaseTag').textContent = c.phaseLabel;
+  document.getElementById('mPhaseTag').style.color = c.phaseColor;
+  document.getElementById('mTitle').textContent = c.title;
+  document.getElementById('mDesc').textContent = c.desc;
+  document.getElementById('mStats').innerHTML = `
+    <div class="stat-box"><div class="sv">${c.aulas}</div><div class="sl">Aulas</div></div>
+    <div class="stat-box"><div class="sv">${c.tempo}</div><div class="sl">Duração</div></div>
+    <div class="stat-box"><div class="sv">Grátis</div><div class="sl">Custo</div></div>
+  `;
+  const sal = document.getElementById('mSalary');
+  sal.style.background = c.phaseColor.replace('var(--phase','rgba(').replace(')',',0.08)');
+  sal.style.borderColor = c.phaseColor.replace('var(--phase','rgba(').replace(')',',0.2)');
+  sal.style.border = '1px solid';
+  sal.innerHTML = `<div><div class="sv" style="color:${c.phaseColor}">${c.salario}</div><div class="sl" style="color:var(--muted)">Faixa salarial ao concluir este curso</div></div>`;
+  document.getElementById('mCargosList').innerHTML = c.cargos.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('mAprenderList').innerHTML = c.aprende.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('mLink').href = c.url;
+  // links extras (curso c3 tem variantes)
+  const actions = document.getElementById('mActions');
+  // remove links extras anteriores
+  actions.querySelectorAll('.btn-extra').forEach(el=>el.remove());
+  if(c.urlExtra){
+    c.urlExtra.forEach(ex=>{
+      const a = document.createElement('a');
+      a.href = ex.url; a.target='_blank';
+      a.className='btn btn-outline btn-extra';
+      a.textContent = ex.label;
+      actions.insertBefore(a, document.getElementById('mDoneBtn'));
+    });
+    document.getElementById('mLink').style.display='none';
+  } else {
+    document.getElementById('mLink').style.display='';
+  }
+  const doneBtn = document.getElementById('mDoneBtn');
+  doneBtn.textContent = done.includes(c.id)?'✓ Concluído':'Marcar como concluído';
+  doneBtn.classList.toggle('is-done', done.includes(c.id));
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e){
+  if(e.target===document.getElementById('overlay')) closeModalBtn();
+}
+function closeModalBtn(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  currentModal=null;
+}
+
+function togglePhase(bodyId, chevId){
+  const body = document.getElementById(bodyId);
+  const chev = document.getElementById(chevId);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModalBtn(); });
+buildCourses();
+</script>
+</body>
+</html>
